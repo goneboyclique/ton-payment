@@ -6,7 +6,8 @@ import vueDevTools from "vite-plugin-vue-devtools";
 import mkcert from "vite-plugin-mkcert";
 
 const workspaceRoot = searchForWorkspaceRoot(process.cwd());
-const base = "/tma";
+// better to use the same with repo and package name
+const base = "/tma-template";
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {

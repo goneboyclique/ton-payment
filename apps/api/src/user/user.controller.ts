@@ -12,7 +12,7 @@ import type { TelegramUser as TmaUser } from 'src/common/types/tgUser.type';
 
 @Controller('ton-payment/user')
 export class UserController {
-  constructor(private readonly userService: UserService) { }
+  constructor(private readonly userService: UserService) {}
 
   @Get('me')
   @UseGuards(TelegramAuthGuard)
@@ -23,9 +23,7 @@ export class UserController {
 
   @Post('find-by-id')
   @UseGuards(TelegramAuthGuard)
-  findById(
-    @Body() { id }: UserFindByIdDto,
-  ) {
+  findById(@Body() { id }: UserFindByIdDto) {
     return this.userService.findById(id);
   }
 

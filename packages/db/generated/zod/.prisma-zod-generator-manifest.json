@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "generatorVersion": "1.0.0",
-  "generatedAt": "2026-11-22T16:22:55.601Z",
+  "generatedAt": "2026-12-13T11:39:10.860Z",
   "outputPath": "C:\\Users\\user\\Code\\ton-payment\\packages\\db\\generated\\zod",
   "files": ["schemas.ts"],
   "directories": [],

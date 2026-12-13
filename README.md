@@ -56,14 +56,11 @@ API variables (validated with zod at boot; the process exits if a required one i
 | -------------------- | -------- | ------------------------------------------------- |
 | `DATABASE_URL`       | yes      | —                                                 |
 | `TELEGRAM_BOT_TOKEN` | yes      | — (validates Mini App init data)                  |
+| `TONCENTER_API_URL`  | no       | `https://testnet.toncenter.com/api/v2/jsonRPC`    |
+| `TONCENTER_WS_URL`   | no       | `wss://testnet.toncenter.com/api/streaming/v2/ws` |
 | `TONCENTER_API_KEY`  | yes      | —                                                 |
 | `PAYMENT_WALLET`     | yes      | — (TON address receiving payments)                |
 | `USDT_JETTON_MASTER` | yes      | — (testnet master in `.env.example`)              |
-| `TONCENTER_API_URL`  | no       | `https://testnet.toncenter.com/api/v2/jsonRPC`    |
-| `TONCENTER_WS_URL`   | no       | `wss://testnet.toncenter.com/api/streaming/v2/ws` |
-| `PORT`               | no       | `4000`                                            |
-| `NODE_ENV`           | no       | `development`                                     |
-| `CORS_ORIGINS`       | no       | `*`                                               |
 
 Mini App (Vite, read from the root `.env`):
 

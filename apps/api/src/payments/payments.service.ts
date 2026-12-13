@@ -49,23 +49,11 @@ export class PaymentsService {
     await this.applyPayment(paymentId, txHash);
   }
 
-  /**
-   * Settles a payment exactly once. The `status: 'PENDING'` predicate makes
-   * this a no-op for a payment that was already settled, so a duplicated or
-   * replayed transaction cannot re-emit an update.
-   */
   async applyPayment(paymentId: string, txHash: string) {
     const { count } = await this.prismaService.client.payment.updateMany({
       where: { id: paymentId, status: 'PENDING' },
       data: { status: 'VERIFIED', txHash },
     });
-
-    if (count === 0) {
-      this.logger.warn(
-        `Payment ${paymentId} was already settled; ignoring ${txHash}`,
-      );
-      return;
-    }
 
     const payment = await this.prismaService.client.payment.findUniqueOrThrow({
       where: { id: paymentId },

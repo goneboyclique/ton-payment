@@ -75,9 +75,15 @@ export class TonTransactionService {
     // Already settled (or failed): nothing to do. Guards against a replayed
     // or duplicated transaction re-settling the same payment.
     if (payment.status !== 'PENDING') {
-      this.logger.warn(
+      this.logger.log(
         `Payment ${payment.id} referenced by ${transaction.hash} is already ${payment.status}`,
       );
+
+      this.eventEmitter.emit('payment.verified', {
+        paymentId: payment.id,
+        txHash: transaction.hash,
+      });
+
       return;
     }
 

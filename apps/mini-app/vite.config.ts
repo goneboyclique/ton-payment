@@ -34,41 +34,24 @@ export default defineConfig(({ mode }) => {
       host: true,
       proxy: {
         "/ton-payment": {
-          target: env.VITE_API_URL ?? "http://localhost:4000/",
-          changeOrigin: true,
-          secure: false,
-          rewrite: (path) => path.replace(/^\/ton-payment/, ""),
-          configure(proxy) {
-            proxy.on("proxyReq", (proxyReq, req) => {
-              console.log(
-                `[proxy] ${req.method} ${req.url} → ${env.VITE_API_URL}${req.url}`,
-              );
-            });
-
-            proxy.on("proxyRes", (proxyRes, req) => {
-              console.log(
-                `[proxy] ${proxyRes.statusCode} ${req.method} ${req.url}`,
-              );
-            });
-          },
-        },
-        "/socket.io": {
-          target: env.VITE_API_URL,
+          target: env.VITE_API_URL ?? "http://localhost:4000",
           changeOrigin: true,
           secure: false,
           ws: true,
-          rewrite: (path) => path.replace(base, ""),
+
+          rewrite: (path) => path.replace(/^\/ton-payment/, ""),
+
           configure(proxy) {
             proxy.on("proxyReq", (proxyReq, req) => {
-              console.log(
-                `[proxy] ${req.method} ${req.url} → ${env.VITE_API_URL}${req.url}`,
-              );
+              console.log(`[payment] ${req.method} ${req.url}`);
+            });
+
+            proxy.on("proxyReqWs", (proxyReq, req) => {
+              console.log(`[payment:ws] ${req.url}`);
             });
 
             proxy.on("proxyRes", (proxyRes, req) => {
-              console.log(
-                `[proxy] ${proxyRes.statusCode} ${req.method} ${req.url}`,
-              );
+              console.log(`[payment] ${proxyRes.statusCode} ${req.url}`);
             });
           },
         },

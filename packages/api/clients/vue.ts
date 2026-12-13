@@ -21,7 +21,7 @@ import type {
 import { unref } from "vue";
 
 import { customFetch } from "../fetcher";
-export interface UserMeResDtoOutput {
+export interface UserResDtoOutput {
   id?: string;
   first_name?: string;
   last_name?: string[];
@@ -29,6 +29,10 @@ export interface UserMeResDtoOutput {
   username?: string[];
   ton_wallet_address?: string[];
   is_premium?: boolean[];
+}
+
+export interface UserFindByIdDto {
+  id: string;
 }
 
 export interface UserUpdateTonAccountAddressDto {
@@ -72,7 +76,7 @@ type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 export type userControllerFindMeResponseDefault = {
-  data: UserMeResDtoOutput;
+  data: UserResDtoOutput;
   status: number;
 };
 
@@ -105,7 +109,7 @@ export const getUserControllerFindMeQueryKey = () => {
 
 export const getUserControllerFindMeQueryOptions = <
   TData = Awaited<ReturnType<typeof userControllerFindMe>>,
-  TError = UserMeResDtoOutput,
+  TError = UserResDtoOutput,
 >(options?: {
   query?: Partial<
     UseQueryOptions<
@@ -134,11 +138,11 @@ export const getUserControllerFindMeQueryOptions = <
 export type UserControllerFindMeQueryResult = NonNullable<
   Awaited<ReturnType<typeof userControllerFindMe>>
 >;
-export type UserControllerFindMeQueryError = UserMeResDtoOutput;
+export type UserControllerFindMeQueryError = UserResDtoOutput;
 
 export function useUserControllerFindMe<
   TData = Awaited<ReturnType<typeof userControllerFindMe>>,
-  TError = UserMeResDtoOutput,
+  TError = UserResDtoOutput,
 >(
   options?: {
     query?: Partial<
@@ -169,6 +173,104 @@ export function useUserControllerFindMe<
 
   return query;
 }
+
+export type userControllerFindByIdResponse201 = {
+  data: void;
+  status: 201;
+};
+
+export type userControllerFindByIdResponseSuccess =
+  userControllerFindByIdResponse201 & {
+    headers: Headers;
+  };
+export type userControllerFindByIdResponse =
+  userControllerFindByIdResponseSuccess;
+
+export const getUserControllerFindByIdUrl = () => {
+  return `/ton-payment/user/find-by-id`;
+};
+
+export const userControllerFindById = async (
+  userFindByIdDto: UserFindByIdDto,
+  options?: RequestInit,
+): Promise<userControllerFindByIdResponse> => {
+  return customFetch<userControllerFindByIdResponse>(
+    getUserControllerFindByIdUrl(),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(userFindByIdDto),
+    },
+  );
+};
+
+export const getUserControllerFindByIdMutationOptions = <
+  TError = unknown,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof userControllerFindById>>,
+    TError,
+    { data: UserFindByIdDto },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof userControllerFindById>>,
+  TError,
+  { data: UserFindByIdDto },
+  TContext
+> => {
+  const mutationKey = ["userControllerFindById"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof userControllerFindById>>,
+    { data: UserFindByIdDto }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return userControllerFindById(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UserControllerFindByIdMutationResult = NonNullable<
+  Awaited<ReturnType<typeof userControllerFindById>>
+>;
+export type UserControllerFindByIdMutationBody = UserFindByIdDto;
+export type UserControllerFindByIdMutationError = unknown;
+
+export const useUserControllerFindById = <TError = unknown, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof userControllerFindById>>,
+      TError,
+      { data: UserFindByIdDto },
+      TContext
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationReturnType<
+  Awaited<ReturnType<typeof userControllerFindById>>,
+  TError,
+  { data: UserFindByIdDto },
+  TContext
+> => {
+  return useMutation(
+    getUserControllerFindByIdMutationOptions(options),
+    queryClient,
+  );
+};
 
 export type userControllerUpdateTonAccountAddressResponse201 = {
   data: void;

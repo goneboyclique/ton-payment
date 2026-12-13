@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1.0
  */
 import { customFetch } from "../fetcher";
-export interface UserMeResDtoOutput {
+export interface UserResDtoOutput {
   id?: string;
   first_name?: string;
   last_name?: string[];
@@ -14,6 +14,10 @@ export interface UserMeResDtoOutput {
   username?: string[];
   ton_wallet_address?: string[];
   is_premium?: boolean[];
+}
+
+export interface UserFindByIdDto {
+  id: string;
 }
 
 export interface UserUpdateTonAccountAddressDto {
@@ -51,7 +55,7 @@ export interface PaymentCreateResDtoOutput {
 }
 
 export type userControllerFindMeResponseDefault = {
-  data: UserMeResDtoOutput;
+  data: UserResDtoOutput;
   status: number;
 };
 
@@ -74,6 +78,37 @@ export const userControllerFindMe = async (
     {
       ...options,
       method: "GET",
+    },
+  );
+};
+
+export type userControllerFindByIdResponse201 = {
+  data: void;
+  status: 201;
+};
+
+export type userControllerFindByIdResponseSuccess =
+  userControllerFindByIdResponse201 & {
+    headers: Headers;
+  };
+export type userControllerFindByIdResponse =
+  userControllerFindByIdResponseSuccess;
+
+export const getUserControllerFindByIdUrl = () => {
+  return `/ton-payment/user/find-by-id`;
+};
+
+export const userControllerFindById = async (
+  userFindByIdDto: UserFindByIdDto,
+  options?: RequestInit,
+): Promise<userControllerFindByIdResponse> => {
+  return customFetch<userControllerFindByIdResponse>(
+    getUserControllerFindByIdUrl(),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(userFindByIdDto),
     },
   );
 };
